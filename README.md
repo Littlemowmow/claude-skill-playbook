@@ -18,7 +18,8 @@ into `~/.claude/`, and your Claude behaves like a senior operator on day one.
 | **`CLAUDE.md`** | The global instructions file. Drop into `~/.claude/CLAUDE.md`. Contains the canary protocol (**Mr. Faraaz**), the efficiency + agent-swarm doctrine, and the full activation playbook. This is the brain. |
 | **`SOURCES.md`** | Every GitHub repo / marketplace you need to clone or add, grouped by family, with install method per source. |
 | **`PLAYBOOK.md`** | The deep dive: *how* to delegate with efficient-frontier, how agent swarms work, how the design skills and superpowers fire, how visual-plan closes every plan. |
-| **`install.sh`** | One script. Clones every public skill repo into `~/.claude/skills/`, wires the symlinks, and adds the plugin marketplaces. |
+| **`install.sh`** | One script. Clones every public skill repo into `~/.claude/skills/`, wires the symlinks, adds the plugin marketplaces, and registers the Playwright MCP server. |
+| **`mcp/.mcp.json`** | Project-scope MCP template (Playwright). Copy to a project root to give Claude a live browser in that repo. |
 | **`.gitignore`** | Keeps secrets and local cruft out. |
 
 ---

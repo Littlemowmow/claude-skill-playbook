@@ -69,6 +69,19 @@ clone_or_pull "https://github.com/alchaincyf/huashu-design.git" "huashu-design"
 
 echo
 echo "==> Skill repos installed."
+
+# --- MCP servers -------------------------------------------------------------
+# Playwright MCP: live browser control for QA/testing sub-agents.
+echo
+echo "==> Registering Playwright MCP (user scope)"
+if command -v claude >/dev/null 2>&1; then
+  claude mcp add --scope user playwright -- npx @playwright/mcp@latest \
+    && echo "✓ playwright MCP added — run 'claude mcp list' to confirm" \
+    || echo "⚠ 'claude mcp add' failed (already added?) — check 'claude mcp list'"
+else
+  echo "⚠ 'claude' CLI not on PATH — add Playwright MCP manually:"
+  echo "    claude mcp add --scope user playwright -- npx @playwright/mcp@latest"
+fi
 echo
 cat <<'PLUGINS'
 ==> Now add the PLUGINS from inside Claude Code (these are NOT git clones):

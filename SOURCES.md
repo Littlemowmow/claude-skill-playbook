@@ -85,6 +85,32 @@ There are two install mechanisms:
 
 ---
 
+## ✅ Confirmed — MCP servers
+
+MCP servers are a third mechanism (not skills, not plugins). They give Claude
+live tools — a browser, a database, an API. They're registered with `claude mcp
+add` or via a project `.mcp.json`.
+
+### 9. Playwright MCP — live browser control for QA / testing
+- **Repo:** https://github.com/microsoft/playwright-mcp
+- **Package:** `@playwright/mcp` (npm, run via `npx`)
+- **Gives you:** a real browser Claude can drive — navigate, click, fill forms,
+  screenshot, assert page state, run end-to-end QA flows. This is the muscle
+  behind the "delegate browser/test passes to sub-agents" half of the playbook.
+- **Install — user scope (available in every project):**
+  ```bash
+  claude mcp add --scope user playwright -- npx @playwright/mcp@latest
+  ```
+- **Or — project scope (commit an `.mcp.json` to a repo):** use the template at
+  [`mcp/.mcp.json`](mcp/.mcp.json) in this repo — copy it to a project root.
+- **Verify:** run `claude mcp list` and confirm `playwright` shows `connected`.
+  First run downloads the browser; if it fails, run `npx playwright install`.
+
+> Headless by default. Add `--headed` after `@latest` in the args if you want to
+> watch the browser, or `--isolated` for a fresh profile each run.
+
+---
+
 ## ⚠️ Verify before relying on these (sources inferred, not confirmed)
 
 The inventory found these installed, but couldn't confirm the exact public repo.
